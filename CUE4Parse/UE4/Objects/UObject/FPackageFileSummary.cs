@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Assets.Readers;
 using CUE4Parse.UE4.Exceptions;
@@ -171,7 +170,7 @@ namespace CUE4Parse.UE4.Objects.UObject
                 legacyFileVersion = (short)legacyFileVersion;
                 Ar.Position += 4;
             }
-            if (Ar.Game == GAME_DeltaForce) legacyFileVersion /= 659;
+            if (Ar.Game is GAME_DeltaForce or GAME_DeltaForceMobile) legacyFileVersion /= 659;
 
             if (legacyFileVersion < 0) // means we have modern version numbers
             {
@@ -245,7 +244,7 @@ namespace CUE4Parse.UE4.Objects.UObject
                 legacyFileVersion &= 0xFFFF;
                 FileVersionUE.FileVersionUE3 = legacyFileVersion;
                 Ar.Ver = FileVersionUE;
-                Ar.LicenseeVer = FileVersionLicenseeUE;
+                Ar.LicenseeVer = (int) FileVersionLicenseeUE;
             }
 
             if (FileVersionUE >= EUnrealEngineObjectUE3Version.MOVED_EXPORTIMPORTMAPS_ADDED_TOTALHEADERSIZE && FileVersionUE < EUnrealEngineObjectUE5Version.PACKAGE_SAVED_HASH)
@@ -346,12 +345,14 @@ namespace CUE4Parse.UE4.Objects.UObject
                 ExportGuidsCount = Ar.Read<int>();
             }
 
+            if (Ar.Game is GAME_DaysGone && PackageFlags.HasFlag(EPackageFlags.PKG_UncookedOnly)) Ar.Position += 4;
+
             if (FileVersionUE >= EUnrealEngineObjectUE3Version.ASSET_THUMBNAILS_IN_PACKAGES)
             {
                 ThumbnailTableOffset = Ar.Read<int>();
             }
 
-            if (FileVersionUE >= EUnrealEngineObjectUE5Version.IMPORT_TYPE_HIERARCHIES || Ar.Game is GAME_DeltaForce)
+            if (FileVersionUE >= EUnrealEngineObjectUE5Version.IMPORT_TYPE_HIERARCHIES || Ar.Game is GAME_DeltaForce or GAME_DeltaForceMobile)
             {
                 ImportTypeHierarchiesCount = Ar.Read<int>();
                 ImportTypeHierarchiesOffset = Ar.Read<int>();
@@ -545,7 +546,7 @@ namespace CUE4Parse.UE4.Objects.UObject
             {
                 assetAr.AbsoluteOffset = NameOffset - (int) Ar.Position;
             }
-            
+
             if (Ar.Game == GAME_SuddenAttack2)
             {
                 Ar.Position += sizeof(int) * 2; // int - count, offset

@@ -98,7 +98,7 @@ public class FSkelMeshSection
             var dummyTriangleSorting = Ar.Read<byte>(); // TEnumAsByte<ETriangleSortOption>
         }
 
-        if (Ar.Game == GAME_LifeIsStrange && (int)Ar.LicenseeVer >= 17)
+        if (Ar.Game == GAME_LifeIsStrange && Ar.LicenseeVer >= 17)
         {
             var bReadArray = Ar.ReadFlag();
 
@@ -256,11 +256,12 @@ public class FSkelMeshSection
         {
             Ar.Position += 4; // WuWa 3.6+: extra int32 field after RecomputeTangentsVertexMaskChannel
         }
-        if (Ar.Game == GAME_DeltaForce) Ar.Position += 3;
+        if (Ar.Game is GAME_DeltaForce or GAME_DeltaForceMobile) Ar.Position += 3;
         if (Ar.Game == GAME_BigRumbleBoxingCreedChampions) Ar.Position += 4;
         bCastShadow = FEditorObjectVersion.Get(Ar) < FEditorObjectVersion.Type.RefactorMeshEditorMaterials || Ar.ReadBoolean();
         if (Ar.Game is GAME_FinalFantasy7Rebirth or GAME_HogwartsLegacy or GAME_Snowbreak or GAME_ChasingKaleidoRIDER or GAME_NeedForSpeedMobile) Ar.Position += 4;
         bVisibleInRayTracing = FUE5MainStreamObjectVersion.Get(Ar) < FUE5MainStreamObjectVersion.Type.SkelMeshSectionVisibleInRayTracingFlagAdded || Ar.ReadBoolean();
+        if (Ar.Game is GAME_MonsterHunterOutlanders) Ar.Position += 4;
         BaseVertexIndex = Ar.Read<uint>();
         ClothMappingDataLODs = FUE5ReleaseStreamObjectVersion.Get(Ar) < FUE5ReleaseStreamObjectVersion.Type.AddClothMappingLODBias ? [Ar.ReadArray(() => new FMeshToMeshVertData(Ar))] : Ar.ReadArray(() => Ar.ReadArray(() => new FMeshToMeshVertData(Ar)));
         if (Ar.Game is GAME_GearsofWarEDay) SkipGearsofWarCustomData(Ar);

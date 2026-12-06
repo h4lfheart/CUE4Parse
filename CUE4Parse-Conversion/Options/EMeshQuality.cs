@@ -1,4 +1,3 @@
-﻿using System;
 using System.ComponentModel;
 
 namespace CUE4Parse_Conversion.Options;

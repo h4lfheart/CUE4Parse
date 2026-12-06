@@ -15,6 +15,7 @@ using CUE4Parse.UE4.Objects.Core.Math;
 using CUE4Parse.UE4.Objects.UObject;
 using CUE4Parse.UE4.Versions;
 using CUE4Parse_Conversion.Options;
+using CUE4Parse.UE4.Assets.Exports.Component;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using SkiaSharp;
@@ -426,12 +427,11 @@ public sealed class SkeletalMeshDto : SkeletonDto
 {
     public FPackageIndex? PhysicsAsset { get; private set; }
     public FPackageIndex[]? MorphTargets { get; private set; }
-    public FPackageIndex[]? AssetUserData { get; private set; }
+    public FPackageIndex?[]? AssetUserData { get; private set; }
 
     public SkeletalMeshDto(USkinnedAsset mesh, ExportOptions options) : base(mesh, options)
     {
         ArgumentNullException.ThrowIfNull(mesh.LODModels, "Mesh has no LOD data");
-        ArgumentNullException.ThrowIfNull(mesh.LODInfo, "Mesh has no LOD info");
 
         FBox? bounds = mesh.Bounds?.GetBox();
         PhysicsAsset = mesh.PhysicsAsset;
@@ -440,7 +440,11 @@ public sealed class SkeletalMeshDto : SkeletonDto
             mesh.PopulateMorphTargetVerticesData();
             MorphTargets = mesh.MorphTargets;
         }
-        AssetUserData = mesh.AssetUserData;
+
+        if (mesh is IAssetUserData aud)
+        {
+            AssetUserData = aud.AssetUserData;
+        }
 
         var hasMorphs = MorphTargets is { Length: > 0 };
         if (options.NaniteMeshFormat != ENaniteMeshFormat.NaniteOnly || hasMorphs) // just so we don't waste time
@@ -468,9 +472,11 @@ public sealed class SkeletalMeshDto : SkeletonDto
 
     private void ParseMeshRenderData(USkinnedAsset mesh, ExportOptions options)
     {
+        var lodInfo = mesh.LODInfo;
         foreach (var sourceLodIndex in options.MeshQuality.GetRange(mesh.LODModels!.Length, i => mesh.LODModels[i].SkipLod))
         {
-            LODs.Add(MeshLodDto<SkinnedMeshVertex>.FromSkeletalMesh(this, options, sourceLodIndex, mesh.LODModels[sourceLodIndex], mesh.LODInfo![sourceLodIndex].ScreenSize.Value));
+            var screenSize = lodInfo is not null && sourceLodIndex < lodInfo.Length ? lodInfo[sourceLodIndex].ScreenSize.Value : 1.0f;
+            LODs.Add(MeshLodDto<SkinnedMeshVertex>.FromSkeletalMesh(this, options, sourceLodIndex, mesh.LODModels[sourceLodIndex], screenSize));
         }
     }
 

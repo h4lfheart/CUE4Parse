@@ -127,11 +127,11 @@ public static class PixelFormatUtils
         { EPixelFormat.PF_P010,               new(EPixelFormat.PF_P010,               "P010",                   1,          1,          1,          2,            1,                false) },
 
         // ASTC high precision NormalRG support
-        { EPixelFormat.PF_ASTC_4x4_NORM_RG,   new(EPixelFormat.PF_ASTC_4x4_NORM_RG,   "ASTC_4x4_NORM_RG",       4,          4,          1,          16,           2,                false) },
-        { EPixelFormat.PF_ASTC_6x6_NORM_RG,   new(EPixelFormat.PF_ASTC_6x6_NORM_RG,   "ASTC_6x6_NORM_RG",       6,          6,          1,          16,           2,                false) },
-        { EPixelFormat.PF_ASTC_8x8_NORM_RG,   new(EPixelFormat.PF_ASTC_8x8_NORM_RG,   "ASTC_8x8_NORM_RG",       8,          8,          1,          16,           2,                false) },
-        { EPixelFormat.PF_ASTC_10x10_NORM_RG, new(EPixelFormat.PF_ASTC_10x10_NORM_RG, "ASTC_10x10_NORM_RG",     10,         10,         1,          16,           2,                false) },
-        { EPixelFormat.PF_ASTC_12x12_NORM_RG, new(EPixelFormat.PF_ASTC_12x12_NORM_RG, "ASTC_12x12_NORM_RG",     12,         12,         1,          16,           2,                false) },
+        { EPixelFormat.PF_ASTC_4x4_NORM_RG,   new(EPixelFormat.PF_ASTC_4x4_NORM_RG,   "ASTC_4x4_NORM_RG",       4,          4,          1,          16,           2,                true) },
+        { EPixelFormat.PF_ASTC_6x6_NORM_RG,   new(EPixelFormat.PF_ASTC_6x6_NORM_RG,   "ASTC_6x6_NORM_RG",       6,          6,          1,          16,           2,                true) },
+        { EPixelFormat.PF_ASTC_8x8_NORM_RG,   new(EPixelFormat.PF_ASTC_8x8_NORM_RG,   "ASTC_8x8_NORM_RG",       8,          8,          1,          16,           2,                true) },
+        { EPixelFormat.PF_ASTC_10x10_NORM_RG, new(EPixelFormat.PF_ASTC_10x10_NORM_RG, "ASTC_10x10_NORM_RG",     10,         10,         1,          16,           2,                true) },
+        { EPixelFormat.PF_ASTC_12x12_NORM_RG, new(EPixelFormat.PF_ASTC_12x12_NORM_RG, "ASTC_12x12_NORM_RG",     12,         12,         1,          16,           2,                true) },
 
         { EPixelFormat.PF_R16G16_SINT,        new(EPixelFormat.PF_R16G16_SINT,        "PF_R16G16_SINT",         1,          1,          1,          4,            4,                false) },
         { EPixelFormat.PF_R8G8B8,             new(EPixelFormat.PF_R8G8B8,             "R8G8B8",                 1,          1,          1,          3,            3,                false) },
@@ -140,6 +140,7 @@ public static class PixelFormatUtils
         { EPixelFormat.PF_B4G4R4A4,           new(EPixelFormat.PF_B4G4R4A4,           "B4G4R4A4",               1,          1,          1,          2,            4,                true) },
         { EPixelFormat.PF_BC6H_Signed,        new(EPixelFormat.PF_BC6H_Signed,        "BC6H_Signed",            4,          4,          1,          16,           3,                true) },
         { EPixelFormat.PF_ETC2_R11,           new(EPixelFormat.PF_ETC2_R11,           "PF_ETC2_R11",            4,          4,          1,          8,            1,                true) },
+        { EPixelFormat.PF_ASTC_5x5,           new(EPixelFormat.PF_ASTC_5x5,           "PF_ASTC_5x5",            5,          5,          1,          16,           4,                true) },
         { EPixelFormat.PF_ASTC_8x5,           new(EPixelFormat.PF_ASTC_8x5,           "PF_ASTC_8x5",            8,          5,          1,          16,           4,                true) },
         { EPixelFormat.PF_ASTC_8x6,           new(EPixelFormat.PF_ASTC_8x6,           "PF_ASTC_8x6",            8,          6,          1,          16,           4,                true) },
         { EPixelFormat.PF_ASTC_10x8,          new(EPixelFormat.PF_ASTC_10x8,          "PF_ASTC_10x8",          10,          8,          1,          16,           4,                true) },
@@ -308,6 +309,7 @@ public enum EPixelFormat : byte
     PF_MAX                  = 94,
 
     // Custom
+    PF_ASTC_5x5             = 249,
     PF_B4G4R4A4             = 250,
     PF_BC6H_Signed          = 251,
     PF_ETC2_R11             = 252,
